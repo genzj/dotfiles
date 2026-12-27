@@ -24,6 +24,10 @@ binds {
     XF86KbdBrightnessDown  allow-when-locked=true { spawn "brightnessctl" "-d" "asus::kbd_backlight" "set" "1-"; }
     XF86KbdBrightnessUp    allow-when-locked=true { spawn "brightnessctl" "-d" "asus::kbd_backlight" "set" "1+"; }
 
+    // ─── AURA Lighting Effect Cycle (Fn+Left / Fn+Right) ───
+    XF86Launch2            allow-when-locked=true { spawn "asusctl" "aura" "effect" "--prev-mode"; }
+    XF86Launch3            allow-when-locked=true { spawn "asusctl" "aura" "effect" "--next-mode"; }
+
     // ─── Display Off (Fn+F6) ───
     XF86DisplayOff         { power-off-monitors; }
 
