@@ -5,20 +5,8 @@
 include optional=true "touchpad-state.kdl"
 
 binds {
-    // ─── Audio & Media Controls (overrides old qs binds in cfg/keybinds.kdl) ───
-    // Dedicated keys + Fn+F1 (Mute), Fn+F2 (Prev), Fn+F3 (Play/Pause), Fn+F4 (Next)
-    XF86AudioRaiseVolume   allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
-    XF86AudioLowerVolume   allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
-    XF86AudioMute          allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
-    XF86AudioMicMute       allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
-    XF86AudioPrev          allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
-    XF86AudioPlay          allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
-    XF86AudioPause         allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
-    XF86AudioNext          allow-when-locked=true { spawn-sh "noctalia msg media next"; }
-
-    // ─── Screen Brightness (Fn+F7 / Fn+F8) ───
-    XF86MonBrightnessDown  allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
-    XF86MonBrightnessUp    allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    // Audio, media, and screen brightness keys (XF86Audio*, XF86MonBrightness*)
+    // are handled by DMS via dms/binds.kdl (with fallbacks in base config.kdl).
 
     // ─── Keyboard Backlight (Fn+Down / Fn+Up, 3 discrete steps: 0..3) ───
     XF86KbdBrightnessDown  allow-when-locked=true { spawn "brightnessctl" "-d" "asus::kbd_backlight" "set" "1-"; }
@@ -33,7 +21,7 @@ binds {
 
     // ─── Touchpad Toggle (Fn+F10 -> KEY_F21 / XF86TouchpadToggle) ───
     XF86TouchpadToggle     repeat=false allow-when-locked=true {
-        spawn-sh "f=\"$HOME/.config/niri/genzj/touchpad-state.kdl\"; if [ -s \"$f\" ]; then : > \"$f\"; noctalia msg osd-show input-touchpad 'Touchpad On'; else printf 'input { touchpad { off; } }\\n' > \"$f\"; noctalia msg osd-show touchpad-disabled 'Touchpad Off'; fi; niri msg action load-config-file";
+        spawn-sh "f=\"$HOME/.config/niri/genzj/touchpad-state.kdl\"; if [ -s \"$f\" ]; then : > \"$f\"; notify-send -a 'System' -i input-touchpad -h string:x-canonical-private-synchronous:touchpad 'Touchpad On'; else printf 'input { touchpad { off; }; }\\n' > \"$f\"; notify-send -a 'System' -i touchpad-disabled -h string:x-canonical-private-synchronous:touchpad 'Touchpad Off'; fi; niri msg action load-config-file";
     }
 
     // Notes for other GX502GW Fn keys:
